@@ -36,9 +36,26 @@ async function lead(request, env) {
   return sent ? json({ ok: true }) : json({ ok: false, error: "send" }, 502);
 }
 
+// iPhones only play a video they can ask for in pieces, so answer Range requests ourselves.
+async function film(request, env) {
+  const r = await env.ASSETS.fetch(new Request(request.url, { method: request.method }));
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") || "");
+  const headers = new Headers(r.headers); headers.set("Accept-Ranges", "bytes");
+  if (r.status !== 200 || request.method !== "GET" || !m || (!m[1] && !m[2])) return new Response(r.body, { status: r.status, headers });
+  const data = await r.arrayBuffer(), size = data.byteLength;
+  const from = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2])), to = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (from > to || from >= size) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+  headers.set("Content-Range", `bytes ${from}-${to}/${size}`); headers.set("Content-Length", String(to - from + 1));
+  return new Response(data.slice(from, to + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
-    return pathname === "/api/lead" ? lead(request, env) : env.ASSETS.fetch(request);
+    const url = new URL(request.url);
+    if (url.pathname === "/api/lead") return lead(request, env);
+    if (url.pathname.startsWith("/film/")) return film(request, env);
+    const r = await env.ASSETS.fetch(request);
+    // a mistyped ad link still lands on the page
+    return r.status === 404 && request.method === "GET" && !url.pathname.includes(".") ? Response.redirect(url.origin + "/" + url.search, 302) : r;
   }
 };
