@@ -22,10 +22,10 @@
    With no lang in the link, phones set to Spanish see Spanish. */
 const PAGE = {
   pixel: "1852563335889265",                         // Meta Pixel "Keres AI website"
-  endpoint: "",                                      // GitHub Pages can't send email, so the form ends on the calendar: a booked time is what reaches us
+  endpoint: "/api/lead",                             // on go.keresai.com: emails the request to us
   calendar: "https://calendly.com/ops-keresai/30min", // opens after the form: the 15-minute phone call keresai.com uses
   callsInSpanish: false,                             // true only when someone on the team can take the call in Spanish
-  liveHosts: ["keresai.com", "pages.dev"],           // anywhere else, nothing is sent or tracked
+  liveHosts: ["keresai.com"],                        // anywhere else nothing is sent or tracked, and the form ends on the calendar
   ads: {
     main:  { h: ["Houston remodelers: see your new website before you pay for it", "Remodeladores de Houston: vea su nueva página web antes de pagarla"],
              p: ["Homeowners want to see your past jobs before they call. We build you a free preview that shows them off. If you don’t want it, you owe nothing.", "Los dueños de casa quieren ver sus trabajos antes de llamar. Le hacemos gratis una vista previa de su página: en español, en inglés o en los dos. Si no le gusta, no debe nada."] },
@@ -401,7 +401,6 @@ footer{margin-top:clamp(70px,9vw,150px)}.foot{display:flex;flex-wrap:wrap;justif
     <div id="done" hidden>
       <h3 tabindex="-1" id="dh">Got it. Thank you.</h3><p id="dp"></p>
       <a class="btn" id="cal" href="https://calendly.com/ops-keresai/30min" data-es="Elegir la hora de mi llamada">Pick a time for my call</a>
-      <p class="legal" id="demo" hidden data-es="Esta es una copia de prueba, así que no se envió nada.">This is a test copy of the page, so nothing was sent.</p>
     </div>
   </div></div></div>
   <footer><div class="wrap foot"><p data-es="© 2026 Keres LLC, que opera como Keres AI. Houston, Texas. No es parte de Meta ni está avalado por Meta.">© 2026 Keres LLC, operating as Keres AI. Houston, Texas. Not part of or endorsed by Meta.</p><nav aria-label="Legal"><a href="https://www.keresai.com/legal/privacy" data-href-es="https://www.keresai.com/es/legal/privacy" data-es="Privacidad">Privacy</a><a href="https://www.keresai.com/legal/terms" data-href-es="https://www.keresai.com/es/legal/terms" data-es="Términos">Terms</a><a href="https://www.keresai.com/contact" data-href-es="https://www.keresai.com/es/contact" data-es="Contacto">Contact</a></nav></div></footer>
@@ -590,9 +589,14 @@ $("lead").addEventListener("submit", async e => {
     }
     const u = new URL(PAGE.calendar); u.searchParams.set("name", who); if (mail) u.searchParams.set("email", reach);
     u.searchParams.set("notes", "Free website preview for " + biz); $("cal").href = u;
-    $("dh").textContent = T(`One last step, ${who.split(/\s+/)[0]}.`, `Un último paso, ${who.split(/\s+/)[0]}.`);
-    $("dp").textContent = T("Pick a time for your 15-minute call. We get your request when you book it.", "Elija la hora de su llamada de 15 minutos. Su solicitud nos llega cuando la reserva." + CALLS.done[+PAGE.callsInSpanish][1]);
-    $("demo").hidden = true; $("lead").hidden = true; $("done").hidden = false; $("dh").focus({ preventScroll: true });
+    if (LIVE) {
+      $("dh").textContent = T(`Got it, ${who.split(/\s+/)[0]}.`, `Listo, ${who.split(/\s+/)[0]}.`);
+      $("dp").textContent = (phone ? T("We’ll call you between 9 am and 8 pm Houston time.", "Le llamamos entre las 9 a. m. y las 8 p. m., hora de Houston." + CALLS.done[+PAGE.callsInSpanish][1]) : T("We’ll email you to set up your call.", "Le escribiremos para programar su llamada.")) + T(" Want to choose the time yourself? Pick one now.", " ¿Prefiere elegir la hora? Hágalo aquí.");
+    } else { /* no email from here: the booked time is what reaches us */
+      $("dh").textContent = T(`One last step, ${who.split(/\s+/)[0]}.`, `Un último paso, ${who.split(/\s+/)[0]}.`);
+      $("dp").textContent = T("Pick a time for your 15-minute call. We get your request when you book it.", "Elija la hora de su llamada de 15 minutos. Su solicitud nos llega cuando la reserva." + CALLS.done[+PAGE.callsInSpanish][1]);
+    }
+     $("lead").hidden = true; $("done").hidden = false; $("dh").focus({ preventScroll: true });
   } catch { $("e5").textContent = T("That didn’t send. Tap the button again, or use the Contact link at the bottom of the page.", "No se envió. Toque el botón otra vez o use el enlace Contacto al final de la página."); }
   $("send").disabled = false; label.textContent = T("Get my free preview", "Quiero mi vista previa gratis");
 });
