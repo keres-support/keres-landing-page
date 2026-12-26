@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free website preview for remodelers | Keres AI</title>
+<meta name="claude:search" content="Landing page for Keres AI's free website preview, aimed at Houston remodelers and real estate, for Facebook and Instagram ads. English and Spanish. The first screen is the front of a house, with a short talking video playing in its window. Further down, a typed company name becomes the title of a silent walk through a finished house. Google review screenshots, real client work, prices and a two-step form. White, door blue and lamp amber, condensed headlines, full-width photography.">
+<meta name="description" content="We build remodelers a free preview of their new website. If you don't want it, you owe nothing. From $149 a month, no build fee. English and Spanish.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Remodelers: see your new website before you pay for it">
+<meta property="og:description" content="A free preview that shows your finished jobs. If you don't want it, you owe nothing.">
+<meta name="theme-color" content="#5e6673">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b4b92'/%3E%3Cpath fill='none' stroke='%23f5b661' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' d='M11 8v16M21.500 8 12 16.500 21.500 24'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* ===== EDIT THIS BLOCK TO REUSE THE PAGE =====
+   One page serves every ad. The ad's link picks the headline and the language:
+     (nothing)      remodelers, English        ?lang=es        remodelers, Spanish
+     ?v=pm          property managers          ?v=pm&lang=es   the same in Spanish
+     ?v=price       price first                ?v=any          any local business
+     Add &video=off to any link to show a photo in place of the video, to test one against the other.
+   With no lang in the link, phones set to Spanish see Spanish. */
+const PAGE = {
+  pixel: "1852563335889265",                         // Meta Pixel "Keres AI website"
+  endpoint: "",                                      // GitHub Pages can't send email, so the form ends on the calendar: a booked time is what reaches us
+  calendar: "https://calendly.com/ops-keresai/30min", // opens after the form: the 15-minute phone call keresai.com uses
+  callsInSpanish: false,                             // true only when someone on the team can take the call in Spanish
+  liveHosts: ["keresai.com", "pages.dev"],           // anywhere else, nothing is sent or tracked
+  ads: {
+    main:  { h: ["Houston remodelers: see your new website before you pay for it", "Remodeladores de Houston: vea su nueva página web antes de pagarla"],
+             p: ["Homeowners want to see your past jobs before they call. We build you a free preview that shows them off. If you don’t want it, you owe nothing.", "Los dueños de casa quieren ver sus trabajos antes de llamar. Le hacemos gratis una vista previa de su página: en español, en inglés o en los dos. Si no le gusta, no debe nada."] },
+    pm:    { h: ["Houston property managers: see your new website before you pay for it", "Administradores de propiedades en Houston: vea su nueva página web antes de pagarla"],
+             p: ["Rental owners look you up before they call. We build you a free preview first. If you don’t want it, you owe nothing.", "Los dueños de propiedades buscan su empresa antes de llamar. Primero le hacemos una vista previa gratis. Si no la quiere, no debe nada."], trade: "Property management" },
+    price: { h: ["A new website for $149 a month. No build fee", "Una página web nueva por $149 al mes. Sin costo de creación"],
+             p: ["Hosting, security, updates and small changes are included. See a free preview before you decide.", "Incluye alojamiento, seguridad, actualizaciones y cambios pequeños. Vea una vista previa gratis antes de decidir."] },
+    any:   { h: ["See your new website before you pay for it", "Vea su nueva página web antes de pagarla"],
+             p: ["We build a free preview for your business. If you don’t want it, you owe nothing.", "Hacemos una vista previa gratis para su negocio. Si no la quiere, no debe nada."] }
+  },
+  /* The video in the window. "talk" shows the Watch button. When you film your own,
+     save it over these files (wide for computers, square for phones) and change the seconds.
+     Ads with no video of their own (pm, any) show a silent kitchen and garden film. */
+  video: {
+    ads: ["main", "price"],
+    en: { wide: "film/intro-en.mp4", square: "film/intro-en-m.mp4", stillWide: "img/intro-en.webp", stillSquare: "img/intro-en-m.webp", seconds: 38 },
+    es: { wide: "film/intro-es.mp4", square: "film/intro-es-m.mp4", stillWide: "img/intro-es.webp", stillSquare: "img/intro-es-m.webp", seconds: 45 }
+  },
+  notes: []
+};
+const Q = new URLSearchParams(location.search);
+const AD = PAGE.ads[Q.get("v")] || PAGE.ads.main;
+const LIVE = PAGE.liveHosts.some(h => location.hostname === h || location.hostname.endsWith("." + h));
+const FILM = Q.get("video") !== "off";
+const clip = () => {
+  const s = innerWidth <= 820, v = PAGE.video[ES ? "es" : "en"];
+  if (!FILM || !PAGE.video.ads.includes(PAGE.ads[Q.get("v")] ? Q.get("v") : "main")) return { still: s ? "img/x-after-m.webp" : "img/x-after.webp", src: s ? "film/room-m.mp4" : "film/room.mp4", talk: false };
+  return { still: s ? v.stillSquare : v.stillWide, src: s ? v.square : v.wide, talk: true, label: ES ? "Vea esto primero, " + v.seconds + " segundos" : "Watch this first, " + v.seconds + " sec" };
+};
+let ES = Q.get("lang") ? Q.get("lang") === "es" : /^es/i.test(navigator.language || "");
+try { if (!Q.get("lang") && sessionStorage.lang) ES = sessionStorage.lang === "es"; } catch {}
+document.documentElement.lang = ES ? "es" : "en";
+</script>
+<style>
+@font-face{font-family:Mona;src:url(fonts/mona.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+:root{color-scheme:light;--ink:#141920;--soft:#525b69;--blue:#1b4b92;--wall:#e4e8ef;--line:#cdd4de;--amber:#f3b250;--x:clamp(20px,3.600vw,60px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 Mona,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,.cond{font-stretch:75%;font-weight:600;letter-spacing:-.022em;line-height:.93;margin:0;text-wrap:balance}
+h2{font-size:clamp(50px,7.200vw,122px)}h3{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:0}
+p{margin:0;text-wrap:pretty}a{color:inherit}img,svg,video{display:block}ul,ol{list-style:none;margin:0;padding:0}
+.wrap{padding-inline:var(--x);max-width:1760px;margin-inline:auto}
+section{padding-block:clamp(76px,9vw,160px)}
+.siding{background:repeating-linear-gradient(rgb(20 30 50/.085) 0 1px,rgb(255 255 255/.5) 1px 2px,transparent 2px 46px),var(--wall)}
+.lede{font-size:clamp(19px,1.450vw,23px);line-height:1.42;letter-spacing:-.008em}
+.btn{font:600 17px/1.15 Mona,Arial,sans-serif;color:var(--ink);background:var(--amber);border:0;border-radius:3px;min-height:58px;padding:0 26px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;cursor:pointer;transition:background .2s;white-space:nowrap}
+.btn.line{background:rgb(12 16 24/.42);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.6)}.btn.blue{background:var(--blue);color:#fff}
+@media(hover:hover){.btn:hover{background:#ffc873}.btn.line:hover{background:rgb(12 16 24/.7)}.btn.blue:hover{background:#2560b5}}
+:focus-visible{outline:3px solid #2f7be0;outline-offset:3px;border-radius:3px}.stage :focus-visible,.dark :focus-visible{outline-color:var(--amber)}h3:focus{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;z-index:30;inset:0 0 auto;display:flex;align-items:center;gap:6px;padding:14px var(--x);color:var(--ink);transition:background .3s,color .3s}
+.top.solid,.top.tint{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.logo{white-space:nowrap;font-weight:700;font-size:22px;letter-spacing:-.03em;line-height:1;margin-right:auto;display:flex;align-items:center;gap:10px}.logo img{display:block;width:40px;height:40px}
+.lang{display:flex;margin-right:14px}.lang button{font:500 16px/1 Mona,Arial,sans-serif;color:inherit;background:none;border:0;min-height:46px;padding:0 10px;cursor:pointer;opacity:.82}.lang button[aria-pressed=true]{opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.top .btn{min-height:46px;font-size:16px;padding:0 18px}
+.hero{position:relative;min-height:100vh;min-height:100svh;background:#c5cad4 url(img/wall.webp) 50% 100%/cover;padding:92px var(--x) clamp(96px,11vw,170px);display:grid;grid-template-columns:minmax(0,5.700fr) minmax(0,7.200fr);gap:clamp(28px,3.600vw,64px);align-items:center}
+.pitch{position:relative;isolation:isolate;display:grid;gap:clamp(16px,1.500vw,24px);justify-items:start}
+.pitch::before{content:"";position:absolute;inset:-10px -30px;z-index:-1;background:rgb(203 208 218/.6);filter:blur(44px)}
+.rate{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:16px;line-height:1;text-decoration:none;min-height:44px}.rate svg{width:92px;height:17px;color:#a85f00}.rate span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.pitch .go{display:flex;gap:10px;flex-wrap:wrap}
+h1{font-size:min(5.400vw,12.800vh,104px)}
+.win{position:relative;aspect-ratio:1394/816;width:min(100%,calc((100vh - 210px)*1.708));justify-self:center}
+.win .case{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.pane{position:absolute;left:6.900%;top:8.500%;width:86.200%;height:82.900%;background:#1a2230;overflow:hidden}
+.pane img,.pane video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pane video{opacity:0}.pane video.on{opacity:1}
+.run{position:absolute;inset:auto 0 0;height:6px;background:rgb(255 255 255/.3);z-index:2}.run i{display:block;height:100%;background:var(--amber);transform-origin:0 0;transform:scaleX(0)}
+.hit{position:absolute;inset:0;border:0;background:none;cursor:pointer;z-index:1}
+.play{position:absolute;z-index:3;left:50%;bottom:1.500%;transform:translate(-50%,50%);gap:13px;min-height:64px;font-size:19px;padding:0 28px 0 22px;box-shadow:0 16px 30px -14px rgb(12 16 24/.7)}.play svg{width:19px;height:21px;fill:currentColor;flex:none}
+.pane .after{position:absolute;inset:0;z-index:3;background:rgb(12 16 24/.8);color:#fff;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;padding:16px}.after p{font-size:clamp(34px,4vw,62px)}.after div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(max-width:820px){.top{padding:10px 12px 10px 20px}.logo{font-size:19px;gap:7px}.logo img{width:34px;height:34px}@media(max-width:359px){.logo img{display:none}.btn.play{padding-inline:14px;gap:9px;font-size:16px}}.lang{margin-right:2px}.lang button{padding:0 8px}.top .btn{padding:0 12px;font-size:15px}
+.hero{grid-template-columns:minmax(0,1fr);background-image:url(img/wall-m.webp);background-size:cover;background-color:#c7ccd6;align-content:start;gap:14px;padding:72px 14px 88px;min-height:0}
+.pitch{padding:0 6px;gap:8px}.pitch::before{inset:30px 0 0}.pitch .rate{margin:0;min-height:40px}.pitch .lede,.pitch .go{display:none}h1{font-size:min(11.600vw,6.500svh,56px)}
+.win{aspect-ratio:842/809;width:min(100%,460px,calc((100svh - 338px)*1.040))}.pane{left:7.200%;top:5.400%;width:85.700%;height:89.100%}.play{min-height:58px;font-size:18px;bottom:0;padding:0 22px 0 18px}
+.mob{display:grid!important;gap:14px;padding:34px 6px 0}.mob .btn{width:100%}.mob .lede{position:relative;isolation:isolate}.mob .lede::before{content:"";position:absolute;inset:-8px -20px;z-index:-1;background:rgb(203 208 218/.85);filter:blur(16px)}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="stars" viewBox="0 0 92 17"><g fill="currentColor"><path id="st" d="m8.500.6 2.400 5 5.500.7-4 3.800 1 5.500-4.900-2.700-4.900 2.700 1-5.500-4-3.800 5.500-.7Z"/><use href="#st" x="18.700"/><use href="#st" x="37.400"/><use href="#st" x="56.100"/><use href="#st" x="74.800"/></g></symbol></svg>
+<header class="top" id="bar"><span class="logo"><img src="img/keres-mark.svg" alt="" width="40" height="40">Keres AI</span><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-label="EN, English">EN</button><button type="button" data-lang="es" aria-label="ES, Español">ES</button></div><a class="btn" href="#start" data-go data-es="Vista previa gratis">Free preview</a></header>
+<div class="hero" id="top">
+  <div class="pitch">
+    <a class="rate" href="#reviews"><svg aria-hidden="true"><use href="#stars"/></svg><span data-es="5.0 en Google, 5 reseñas">5.0 on Google, 5 reviews</span></a>
+    <h1 id="h1">Houston remodelers: see your new website before you pay for it</h1>
+    <p class="lede" id="sub">Homeowners want to see your past jobs before they call. We build you a free preview that shows them off. If you don’t want it, you owe nothing.</p>
+    <div class="go"><button class="btn blue" type="button" data-go data-es="Quiero mi vista previa gratis">Get my free preview</button></div>
+  </div>
+  <div class="win" id="win">
+    <div class="pane"><img id="still" alt="" fetchpriority="high"><video id="vsl" muted loop playsinline preload="none" tabindex="-1"></video><button class="hit" id="hit" type="button" tabindex="-1" aria-hidden="true"></button>
+      <div class="run" id="run" hidden aria-hidden="true"><i></i></div><div class="after" id="after" hidden><p class="cond" data-es="¿Quiere ver la suya?">Want to see yours?</p><div><button class="btn" type="button" data-go data-es="Quiero mi vista previa gratis">Get my free preview</button><button class="btn line" type="button" id="replay" data-es="Ver otra vez">Watch again</button></div></div></div>
+    <picture><source media="(max-width:820px)" srcset="img/case-m.webp"><img class="case" src="img/case.webp" alt=""></picture>
+    <button class="btn play" id="play" type="button"><svg viewBox="0 0 18 20" aria-hidden="true"><path id="pic" d="M1 1l16 9L1 19z"/></svg><span id="playt">Watch this first</span></button>
+  </div>
+  <div class="mob" hidden><p class="lede" id="subm"></p><button class="btn blue" type="button" data-go data-es="Quiero mi vista previa gratis">Get my free preview</button></div>
+  <script>{const i=+ES;document.getElementById("h1").textContent=AD.h[i];document.getElementById("sub").textContent=document.getElementById("subm").textContent=AD.p[i];document.getElementById("still").src=clip().still}</script>
+</div>
+
+<main>
+<style>
+.said .wrap{display:grid;gap:clamp(34px,4.500vw,72px)}
+.said .hd{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}.said .hd a{font-weight:500;font-size:18px;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+.shots{columns:3;column-gap:18px}.shots li{break-inside:avoid;background:#fff;border-radius:2px;padding:24px 24px 20px;margin-bottom:18px;box-shadow:0 1px 0 rgb(20 30 50/.14),0 18px 30px -22px rgb(20 30 50/.55)}
+.shots li>img{max-width:100%;height:auto}.shots .tr{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:18px;line-height:1.42;color:var(--ink)}
+.note p{font-size:21px;line-height:1.34;font-weight:500;letter-spacing:-.015em}.note p.tr{font-weight:400}
+.note div{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:16px;line-height:1.3;color:var(--soft)}.note div img{width:72px;height:50px;border-radius:2px;object-fit:cover}.note div b{display:block;font-weight:600;color:var(--ink)}
+.note small{display:block;margin-top:12px;font-size:14px;color:#8a2a0c}
+@media(max-width:1080px){.shots{columns:2}}@media(max-width:680px){.shots{columns:1}.shots li{padding:18px 16px 14px;margin-bottom:12px}}
+</style>
+<section class="said siding" id="reviews"><div class="wrap">
+  <div class="hd"><h2 data-es="Cinco reseñas. Cinco estrellas cada una">Five reviews. Five stars each</h2><a href="https://www.google.com/maps?cid=15657990492056144196" target="_blank" rel="noopener" data-es="Leerlas en Google">Read them on Google</a></div>
+  <ul class="shots" id="shots">
+    <li><img src="img/review-1.webp" width="353" height="224" loading="lazy" alt="Google review by Pepper The Birb, 5 stars, 2 years ago: Very knowledgeable and efficient team. My business' website was last updated in like 2014, and we didn't have anyone who knew how to upgrade it. These guys did everything we asked in around two weeks with no issues. They even offered suggestions for improvements that we hadn't considered. Highly recommended!" data-alt-es="Reseña de Pepper The Birb en Google, 5 estrellas, hace 2 años. En inglés: Very knowledgeable and efficient team. My business' website was last updated in like 2014, and we didn't have anyone who knew how to upgrade it. These guys did everything we asked in around two weeks with no issues. They even offered suggestions for improvements that we hadn't considered. Highly recommended!"><p class="tr" lang="es" hidden>Traducción: Un equipo muy capaz y eficiente. La página de mi negocio se actualizó por última vez como en 2014 y no teníamos a nadie que supiera mejorarla. Hicieron todo lo que pedimos en unas dos semanas, sin problemas. Hasta sugirieron mejoras que no habíamos pensado. ¡Muy recomendados!</p></li>
+    <li><img src="img/review-2.webp" width="332" height="119" loading="lazy" alt="Google review by Jonathan Lee, 5 stars, 2 years ago: Great Customer Service, Fast Response Time, and Great Product Design" data-alt-es="Reseña de Jonathan Lee en Google, 5 estrellas, hace 2 años. En inglés: Great Customer Service, Fast Response Time, and Great Product Design"><p class="tr" lang="es" hidden>Traducción: Gran servicio al cliente, respuesta rápida y gran diseño.</p></li>
+    <li><img src="img/review-3.webp" width="355" height="99" loading="lazy" alt="Google review by Andrew, 5 stars, 2 years ago: Thank you for the excellent service, I enjoyed my time." data-alt-es="Reseña de Andrew en Google, 5 estrellas, hace 2 años. En inglés: Thank you for the excellent service, I enjoyed my time."><p class="tr" lang="es" hidden>Traducción: Gracias por el excelente servicio, fue un gusto.</p></li>
+  </ul>
+</div></section>
+
+<style>
+@font-face{font-family:SRoof;src:url(fonts/s-roofing.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SAc;src:url(fonts/s-ac.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SPlumb;src:url(fonts/s-plumbing.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SElec;src:url(fonts/s-electrical.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SYard;src:url(fonts/s-landscaping.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SProp;src:url(fonts/s-property.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SEst;src:url(fonts/s-estate.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SAuto;src:url(fonts/s-auto.woff2) format("woff2");font-display:swap}
+.tryit{padding-block:clamp(60px,6.500vw,110px) clamp(60px,7vw,120px)}.tryit h2{font-size:clamp(50px,6vw,104px)}
+.tryit .hd{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(300px,1fr);gap:20px clamp(30px,5vw,90px);align-items:end}
+.tryit .hd p{margin-bottom:12px}.field{display:block;width:100%;height:64px;border:2px solid var(--ink);border-radius:3px;background:#fff;padding:0 18px;font:600 20px/1 Mona,Arial,sans-serif;color:var(--ink)}.field::placeholder{color:#5a6371;font-weight:500}
+.picks{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin:clamp(26px,3vw,44px) 0 14px;padding:0;border:0}
+.pick{font:500 16px/1.2 Mona,Arial,sans-serif;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:9px}
+.pick img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2px;transition:box-shadow .2s}.pick[aria-pressed=true]{font-weight:700}.pick[aria-pressed=true] img{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--blue)}
+@media(hover:hover){.pick:hover img{box-shadow:0 0 0 3px #fff,0 0 0 5px #8ea6cb}.pick[aria-pressed=true]:hover img{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--blue)}}
+.stage{position:relative;container-type:inline-size;height:clamp(430px,min(46vw,100svh - 320px),720px);overflow:hidden;border-radius:3px;background:#5e6673;isolation:isolate;box-shadow:0 34px 60px -44px rgb(20 30 50/.8)}
+.stage>*{position:absolute;inset:0}.stage>.tag{inset:auto 14px 14px auto;z-index:9;font-size:15px;line-height:1;font-weight:500;color:#fff;background:rgb(12 16 24/.72);padding:8px 11px;border-radius:2px}
+.stage>.hold{inset:auto auto 14px 14px;z-index:8}.stage picture img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stage video{opacity:0;transition:opacity .9s}.stage video.on{opacity:1}
+.base{z-index:0}.sm{overflow:hidden;z-index:1;color:var(--k);background:var(--g)}.sm.in{animation:wipe .7s cubic-bezier(.7,0,.2,1)}@keyframes wipe{from{clip-path:inset(0 0 0 100%)}}
+.hold{width:46px;height:46px;border-radius:3px;border:0;background:rgb(12 16 24/.6);color:#fff;cursor:pointer;display:grid;place-items:center}.hold svg{width:18px;height:18px;fill:currentColor}
+/* what every sample shares */
+.sm *{margin:0}.sm .f,.sm .co{font-family:var(--f),Mona,Arial,sans-serif;font-weight:400}.sm .n{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:2.200cqw;padding:2cqw 3cqw;font-size:clamp(14px,1.300cqw,17px);font-weight:500}
+.sm .co{font-size:clamp(20px,2.200cqw,30px);line-height:1.1;letter-spacing:-.01em;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sm .w{position:absolute;z-index:2;display:grid;gap:clamp(16px,2cqw,28px);justify-items:start}.sm .h{line-height:1;letter-spacing:-.02em;text-wrap:balance;white-space:pre-line}
+.sm .c{display:inline-block;font-weight:700;font-size:clamp(16px,1.450cqw,20px);line-height:1;padding:1.050em 1.500em;background:var(--b);color:var(--bk,#fff);border-radius:var(--r,3px)}
+.sm .d{display:flex;flex-wrap:wrap;gap:.5em 1.800em;list-style:none;font-weight:600;font-size:clamp(16px,1.400cqw,20px);line-height:1.3}
+.sm .ph{position:absolute;background-size:cover;background-position:center}
+/* remodeling: the film, with the name as its title */
+.s-remodeling{--k:#fff;background:linear-gradient(rgb(12 16 24/.6),transparent 22%),linear-gradient(rgb(12 16 24/.36),rgb(12 16 24/.36)),linear-gradient(transparent 55%,rgb(12 16 24/.8));text-align:center}
+.s-remodeling .t{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1.300cqw;padding:0 3cqw}.s-remodeling strong{font-stretch:75%;font-weight:600;letter-spacing:-.022em;line-height:.9;white-space:pre;text-shadow:0 4px 60px rgb(12 16 24/.45)}.s-remodeling .t p{font-size:clamp(17px,1.800cqw,25px);font-weight:500}.s-remodeling .n{justify-content:flex-end}
+/* roofing: a blue field cut on the roof's slope */
+.s-roofing{--g:#1348c4;--k:#fff;--b:#fff;--bk:#1348c4;--f:SRoof}.s-roofing .ph{inset:0 0 0 46%;clip-path:polygon(46% 0,100% 0,100% 100%,0 100%)}.s-roofing .ph2{position:absolute;inset:0 0 0 46%;background:#fff;clip-path:polygon(44.600% 0,46% 0,0 100%,-1.400% 100%)}
+.s-roofing .w{left:3cqw;bottom:4cqw;width:52cqw}.s-roofing .h{font-size:min(5.400cqw,74px);line-height:1.02;letter-spacing:-.035em}.s-roofing .n span{text-shadow:0 1px 12px rgb(10 20 40/.8)}
+/* ac: a dial that cools down */
+.s-ac{--g:#ffb41f;--k:#2c1233;--b:#d21f26;--f:SAc;--r:99px}.s-ac .w{left:3cqw;top:50%;transform:translateY(-42%);width:46cqw}.s-ac .h{font-size:min(7cqw,98px);letter-spacing:-.05em;line-height:.94}
+.s-ac .dial{position:absolute;right:4cqw;top:54%;height:80%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:#fff;box-shadow:inset 0 0 0 min(1.900cqw,26px) #2c1233}.s-ac svg{position:absolute;inset:9%;width:82%;height:82%}.s-ac .deg{position:absolute;inset:0;display:grid;place-content:center;font-size:min(11cqw,150px);letter-spacing:-.05em}
+/* plumbing: looking down a copper pipe */
+.s-plumbing{--g:#07343c;--k:#fff;--b:#e08a52;--bk:#1b0f06;--f:SPlumb;--r:99px}.s-plumbing .ph{width:58cqw;aspect-ratio:1;right:-7cqw;top:50%;transform:translateY(-50%);border-radius:50%;box-shadow:0 0 0 1.500cqw #a85a2c,0 0 0 2cqw #efb183,0 0 0 3.600cqw #c7733f}
+.s-plumbing .ph,.s-landscaping .ph,.s-roofing .ph{--t:linear-gradient(rgb(6 18 24/.78),transparent 24%)}.s-plumbing .ph{background-image:var(--t),url(img/s-plumbing.webp)}.s-landscaping .ph{background-image:var(--t),url(img/s-landscaping.webp)}.s-roofing .ph{background-image:var(--t),url(img/s-roofing.webp)}
+.s-plumbing .w{left:3cqw;top:50%;transform:translateY(-42%);width:40cqw}.s-plumbing .h{font-size:min(6cqw,84px);letter-spacing:-.035em}
+/* electrical: the lights come on */
+.s-electrical{--g:#141518;--k:#ffd51f;--b:#ffd51f;--bk:#141518;--f:SElec;--r:0px}.s-electrical .ph{inset:0 44% 0 0;background-image:url(img/s-electrical.webp)}.s-electrical.in .ph{animation:lit 1.500s .3s both}@keyframes lit{0%{filter:brightness(.12)}18%{filter:brightness(1.100)}26%{filter:brightness(.2)}40%{filter:brightness(1.150)}48%{filter:brightness(.5)}100%{filter:none}}
+.s-electrical .w{left:59cqw;right:3cqw;bottom:4cqw}.s-electrical .h{font-size:min(6.300cqw,88px);line-height:.95}.s-electrical .n{background:linear-gradient(rgb(10 10 12/.8),transparent)}.s-electrical .d{color:#fff}
+/* landscaping: fresh mower stripes */
+.s-landscaping{--g:#2f7a2c;--k:#fff;--b:#fff;--bk:#1d4f1b;--f:SYard}.s-landscaping::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(101deg,#2f7a2c 0 7cqw,#3d9238 7cqw 14cqw)}.s-landscaping .ph{inset:0 0 0 56%;background-position:70% 50%}
+.s-landscaping .w{left:3cqw;top:50%;transform:translateY(-42%);width:48cqw}.s-landscaping .h{font-size:min(5.300cqw,74px)}
+/* property management: two doors */
+.s-property{--g:#e9ebe4;--k:#3c0f18;--b:#7d1526;--f:SProp}.s-property .w{left:3cqw;top:50%;transform:translateY(-42%);width:44cqw}.s-property .h{font-size:min(5.700cqw,80px);line-height:.98}
+.s-property .doors{position:absolute;right:4cqw;bottom:0;height:80%;display:flex;gap:2cqw}.s-property .doors span{position:relative;height:100%;aspect-ratio:372/806;background-size:100% auto;box-shadow:0 0 0 min(1cqw,14px) #fff,0 0 0 calc(min(1cqw,14px) + 1px) #c9ccc3}.s-property .doors b{position:absolute;left:9%;right:9%;top:30%;background:#fff;color:#1b1b1b;font-size:clamp(14px,1.300cqw,18px);line-height:1.15;font-weight:600;padding:.8em .4em;text-align:center;box-shadow:0 6px 14px rgb(0 0 0/.35)}
+/* real estate: the house, then a quiet listing bar */
+.s-estate{--g:#fff;--k:#14231c;--b:#14231c;--f:SEst;--r:0px}.s-estate .ph{inset:0 0 27%;background-image:url(img/s-estate.webp);background-position:50% 62%}.s-estate .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(14 32 48/.62),transparent 34%)}.s-estate .n{color:#fff}
+.s-estate .w{inset:auto 0 0;height:27%;padding:0 3cqw;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:stretch}.s-estate .h{font-size:min(5cqw,70px);letter-spacing:-.03em}.s-estate .d{position:absolute;left:0;bottom:calc(100% - 1px);background:#fff;padding:1em 1.500em .7em 3cqw;gap:.5em 2.200em}.s-estate .d li:first-child{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
+/* auto and truck: a highway sign */
+.s-auto{--g:#20262b;--k:#fff;--b:#ffcd00;--bk:#16191c;--f:SAuto}.s-auto .ph{inset:0;background-image:url(img/s-truck.webp);background-position:50% 60%}.s-auto .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(12 16 20/.82),rgb(12 16 20/.1) 30%)}
+.s-auto .w{left:3cqw;bottom:4cqw;width:54cqw;background:#006b45;border-radius:1.400cqw;padding:2.600cqw 3cqw;box-shadow:0 0 0 .32cqw #006b45,0 0 0 .7cqw #fff,0 0 0 1.100cqw #006b45,0 30px 50px rgb(0 0 0/.5)}.s-auto .h{font-size:min(6.200cqw,86px);letter-spacing:-.03em;line-height:.98}
+.tryit .ft{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;margin-top:22px}.btn.ghost{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}.tryit .ft .ghost{margin-left:auto}@media(hover:hover){.btn.ghost:hover{background:var(--wall)}}.tryit .ft p{color:var(--soft);font-size:17px;max-width:34em}
+@media(max-width:820px){.tryit .hd{grid-template-columns:minmax(0,1fr)}.picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px}.pick{font-size:15px;gap:7px}.pick img{aspect-ratio:3/2}.stage{height:560px;scroll-margin-block:70px;margin-inline:calc(var(--x)*-1);border-radius:0}.tryit .ft .btn{width:100%}}
+@container(max-width:640px){.sm .n{padding:16px 20px}.sm .lk{display:none}.sm .n .cl{display:none}.sm .co{font-size:23px}.sm .w{gap:16px}.sm .c{font-size:17px}.sm .d{font-size:16px;gap:.3em 1.200em}
+.s-roofing .ph{inset:0 0 50%;clip-path:polygon(0 0,100% 0,100% 74%,0 100%)}.s-roofing .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(12 30 80/.7),transparent 34%)}.s-roofing .ph2{display:none}.s-roofing .w{left:20px;right:20px;bottom:60px;width:auto}.s-roofing .h{font-size:min(9.400cqw,40px)}
+.s-ac .w{left:20px;right:20px;width:auto;top:70px;transform:none}.s-ac .h{font-size:min(14.500cqw,62px)}.s-ac .dial{height:auto;width:290px;right:-44px;top:auto;bottom:-56px;transform:none}.s-ac .deg{font-size:80px}.s-ac .d{flex-direction:column}
+.s-plumbing .ph{width:88cqw;right:-24cqw;top:-50px;transform:none}.s-plumbing .w{left:20px;right:20px;width:auto;top:auto;bottom:60px;transform:none}.s-plumbing .h{font-size:min(12cqw,50px);max-width:7em}.s-plumbing .n{background:linear-gradient(rgb(4 26 30/.8),transparent)}
+.s-electrical .ph{inset:0 0 51%;background-position:50% 30%}.s-electrical .w{left:20px;right:20px;bottom:60px}.s-electrical .h{font-size:min(13cqw,54px)}
+.s-landscaping .ph{inset:0 0 54%}.s-landscaping .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(14 40 12/.75),transparent 40%)}.s-landscaping .w{left:20px;right:20px;width:auto;top:auto;bottom:60px;transform:none}.s-landscaping .h{font-size:min(11cqw,46px)}
+.s-property .w{left:20px;right:20px;width:auto;top:70px;transform:none}.s-property .h{font-size:min(12.500cqw,54px)}.s-property .doors{right:auto;left:50%;transform:translateX(-50%);height:270px;gap:22px}.s-property .d{display:none}
+.s-estate .ph{bottom:200px}.s-estate .w{height:200px;grid-template-columns:minmax(0,1fr);padding:18px 20px 60px;align-content:start}.s-estate .h{font-size:min(10cqw,42px)}.s-estate .w .c{justify-self:start;padding:.8em 1.300em}.s-estate .d{left:0;padding:14px 20px 4px;right:auto}
+.s-auto .w{left:18px;right:18px;width:auto;bottom:64px;border-radius:14px;padding:20px;box-shadow:0 0 0 3px #006b45,0 0 0 6px #fff,0 0 0 10px #006b45,0 20px 40px rgb(0 0 0/.5)}.s-auto .h{font-size:min(12.500cqw,52px)}
+}
+</style>
+<section class="tryit" id="show"><div class="wrap">
+  <div class="hd"><h2 data-es="Véala con su nombre">See it with your name on it</h2><div><p class="lede" id="nml" data-es="Escriba el nombre de su empresa. Luego elija su oficio.">Type your company name. Then pick your trade.</p><input class="field" id="nm" aria-labelledby="nml" placeholder="Your company" autocomplete="organization" maxlength="40" enterkeyhint="done"></div></div>
+  <div class="picks" id="picks" role="group" aria-label="Your trade"></div>
+  <div class="stage" id="stage" role="group">
+    <div class="base"><picture><source media="(max-width:820px)" srcset="img/film-m.webp"><img loading="lazy" src="img/film.webp" alt=""></picture><video id="film" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
+    <button class="hold" id="hold" type="button" hidden></button>
+    <span class="tag" data-es="Muestra">Sample</span>
+  </div>
+  <div class="ft"><button class="btn" type="button" data-go data-es="Quiero mi vista previa gratis">Get my free preview</button><p data-es="Son muestras rápidas que hicimos nosotros. La suya lleva sus propias fotos y palabras.">These are quick samples we made up. Yours gets your own photos and words.</p><button class="btn ghost" type="button" id="flip"></button></div>
+  <p class="sr" id="say" role="status"></p>
+</div></section>
+
+
+
+<style>
+.jobs{padding-bottom:0}
+.jobs .hd{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px clamp(30px,5vw,100px);align-items:end}.jobs .hd p{color:var(--soft)}
+.ba{position:relative;aspect-ratio:2.150;margin-top:clamp(34px,4.500vw,72px);overflow:hidden;--p:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ba picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .was{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba i{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba i::after{content:"";position:absolute;left:50%;top:50%;width:66px;height:66px;transform:translate(-50%,-50%);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='none' stroke='%23141920' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4 3 10l6 6M21 4l6 6-6 6'/%3E%3C/svg%3E") center/34px no-repeat;border-radius:3px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;padding:0;touch-action:pan-y}.ba:has(input:focus-visible){outline:4px solid var(--amber);outline-offset:-4px}
+.tag{position:absolute;bottom:20px;font-weight:600;font-size:17px;line-height:1;background:#fff;color:var(--ink);padding:12px 15px;border-radius:2px;pointer-events:none}.tag.l{left:var(--x)}.tag.r{right:var(--x)}
+.wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(34px,4vw,64px) clamp(16px,2vw,32px);padding-block:clamp(40px,5vw,80px) clamp(76px,9vw,150px)}
+.wall figure{margin:0;grid-column:span 7}.wall figure:first-child{grid-column:span 5;grid-row:span 2}
+.wall img{width:100%;height:auto;aspect-ratio:1.780;object-fit:cover}.wall figure:first-child{display:flex;flex-direction:column}.wall figure:first-child img{flex:1;aspect-ratio:auto;min-height:0;height:0}
+.wall figcaption{display:flex;justify-content:space-between;gap:20px;padding-top:12px;font-size:17px;color:var(--soft);line-height:1.35}.wall b{font-weight:600;color:var(--ink)}
+.now{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);padding:0}
+.now>img{width:100%;height:100%;min-height:520px;object-fit:cover}
+.now>div{padding:clamp(44px,5vw,90px) var(--x) clamp(44px,5vw,90px) clamp(24px,4vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:46px}
+.now h2{font-size:clamp(46px,5.400vw,96px)}
+.now li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:15px 0 17px;font-size:19px;font-weight:500;position:relative;border-top:1px solid rgb(255 255 255/.34)}.now li span{color:#d5e0f2;font-weight:400}.now li::before{content:"";position:absolute;top:-2px;left:0;height:4px;width:var(--w);background:var(--amber)}
+.now small{font-size:15px;color:#d5e0f2}
+@media(max-width:820px){.jobs .hd{grid-template-columns:minmax(0,1fr)}.ba{aspect-ratio:.920}.wall figure,.wall figure:first-child{grid-column:1/-1;grid-row:auto}.wall figure:first-child img{flex:none;height:auto;aspect-ratio:1.150}.now{grid-template-columns:minmax(0,1fr)}.now>img{min-height:0;aspect-ratio:1.250;height:auto}.now>div{padding:46px var(--x) 52px}.wall figcaption{font-size:16px}}
+</style>
+<section class="jobs" id="jobs">
+  <div class="wrap hd"><h2 data-es="Muestre lo que era. Muestre lo que hizo">Show what it was. Show what you made</h2><p class="lede" data-es="Su página pone sus trabajos primero. Mueva la línea para ver la cocina de antes.">Your site puts your jobs first. Drag the line to see the old kitchen.</p></div>
+  <div class="ba" id="ba">
+    <picture><source media="(max-width:820px)" srcset="img/x-after-m.webp"><img src="img/x-after.webp" width="2200" height="1242" loading="lazy" alt="A finished kitchen with blue cabinets and an oak island" data-alt-es="Una cocina terminada con gabinetes azules e isla de roble"></picture>
+    <picture class="was"><source media="(max-width:820px)" srcset="img/x-before-m.webp"><img src="img/x-before.webp" width="2000" height="1129" loading="lazy" alt="The same kitchen before, with orange oak cabinets" data-alt-es="La misma cocina antes, con gabinetes viejos de roble"></picture>
+    <span class="tag l" data-es="Antes">Before</span><span class="tag r" data-es="Después">After</span><i></i><input type="range" id="slide" min="4" max="96" value="50" aria-label="Before and after">
+  </div>
+  <div class="wrap wall">
+    <figure><img src="img/p-bath.webp" width="1500" height="847" loading="lazy" alt="A bathroom with green tile and a white tub" data-alt-es="Un baño con azulejo verde y tina blanca"><figcaption><b data-es="Baño">Bathroom</b><span data-es="Terminado">Finished</span></figcaption></figure>
+    <figure><img src="img/p-attic.webp" width="1500" height="847" loading="lazy" alt="An attic turned into a bedroom with two beds" data-alt-es="Un ático convertido en recámara con dos camas"><figcaption><b data-es="Recámara en el ático">Attic bedroom</b><span data-es="Terminado">Finished</span></figcaption></figure>
+    <figure><img src="img/p-addition.webp" width="1500" height="847" loading="lazy" alt="A cedar and glass room added to a brick house" data-alt-es="Un cuarto de cedro y vidrio agregado a una casa de ladrillo"><figcaption><b data-es="Ampliación">Addition</b><span data-es="Terminado. Fotos de ejemplo">Finished. Example photos</span></figcaption></figure>
+  </div>
+</section>
+<section class="now dark" id="now">
+  <img src="img/p-shop.webp" width="1500" height="847" loading="lazy" alt="Blue cabinet doors on a workbench in a wood shop" data-alt-es="Puertas de gabinete azules en la mesa de una carpintería">
+  <div><h2 data-es="Y el trabajo que hace ahora">And the job you’re on now</h2><div><ol><li style="--w:100%"><b data-es="Demolición">Tear-out</b><span data-es="Listo">Done</span></li><li style="--w:100%"><b data-es="Estructura">Framing</b><span data-es="Listo">Done</span></li><li style="--w:55%"><b data-es="Gabinetes">Cabinets</b><span data-es="Esta semana">This week</span></li><li style="--w:0%"><b data-es="Pintura">Paint</b><span data-es="Sigue">Next</span></li></ol><small data-es="Ejemplo. Envíenos una foto y la ponemos por usted.">Example. Send us a photo and we put it up for you.</small></div></div>
+</section>
+
+<style>
+.hcb{padding-bottom:0}.hcb .hd{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px clamp(30px,5vw,100px);align-items:end}.hcb .hd p{color:var(--soft)}.hcb .hd p+p{font-size:15px;line-height:1.45;margin-top:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(34px,4.500vw,72px)}.pair figure{margin:0;position:relative}.pair img{width:100%;height:auto;aspect-ratio:1.560;object-fit:cover;object-position:0 0}
+.where{padding-top:14px;font-size:17px;color:var(--soft)}
+@media(max-width:820px){.hcb .hd,.pair{grid-template-columns:minmax(0,1fr)}.pair img{aspect-ratio:1.700}}
+.more .hd{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.arrows{display:flex}.arrows button{width:60px;height:60px;border-radius:0;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}.arrows button+button{border-left:0}@media(hover:hover){.arrows button:hover{background:var(--wall)}}.arrows svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+.reel{display:flex;gap:clamp(14px,1.600vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:clamp(28px,4vw,64px);--e:max(var(--x),calc((100vw - 1760px)/2 + var(--x)));padding-inline:var(--e);scroll-padding-inline:var(--e)}.reel::-webkit-scrollbar{display:none}
+.reel li{flex:none;width:min(80vw,640px);scroll-snap-align:start}.reel img{width:100%;height:auto;background:var(--wall)}
+.reel b{display:block;font-weight:600;font-size:21px;margin-top:14px;letter-spacing:-.015em}.reel span{color:var(--soft);font-size:17px}
+@media(max-width:820px){.arrows{display:none}.reel img{aspect-ratio:1.150;object-fit:cover}}
+</style>
+<section class="hcb" id="proof">
+  <div class="wrap hd"><h2 data-es="HCB Designs lo hace en Houston">HCB Designs does it in Houston</h2><div><p class="lede" data-es="En una encuesta, más del 40% de los dueños de casa buscaba trabajos anteriores en la página del remodelador. Querían ver también las fotos del antes.">In one survey, over 40% of homeowners looked for past jobs on a remodeler’s site. They wanted the “before” photos too.</p><p data-es="Contractor Nation, 1,729 personas que contrataron a un remodelador, en <a href='https://proremodeler.com/how-homeowners-choose-remodeler' target='_blank' rel='noopener'>Pro Remodeler</a>, 2016.">Contractor Nation, 1,729 homeowners who hired a remodeler, in <a href="https://proremodeler.com/how-homeowners-choose-remodeler" target="_blank" rel="noopener">Pro Remodeler</a>, 2016.</p></div></div>
+  <div class="pair"><figure><img src="img/hcb-before.webp" width="1160" height="568" loading="lazy" alt="HCB Designs’ website showing a kitchen opened up to the studs" data-alt-es="La página de HCB Designs con una cocina abierta hasta la estructura"><span class="tag l" data-es="Antes">Before</span></figure><figure><img src="img/hcb-after.webp" width="1400" height="795" loading="lazy" alt="HCB Designs’ website showing the same kitchen finished, with white cabinets and an oak mantel" data-alt-es="La página de HCB Designs con la misma cocina terminada, con gabinetes blancos"><span class="tag l" data-es="Después">After</span></figure></div>
+  <p class="wrap where" data-es="Cocina Railton, en la página que hicimos para HCB Designs: hcbdesigns.com">Railton kitchen, on the site we built for HCB Designs: hcbdesigns.com</p>
+</section>
+<section class="more" id="work">
+  <div class="wrap hd"><h2 data-es="Más páginas nuestras, en línea">More of our sites, live now</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous client" data-lab-es="Cliente anterior"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" id="nxt" aria-label="Next client" data-lab-es="Cliente siguiente"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>
+  <ul class="reel" id="reel" tabindex="0" aria-label="Client websites" data-lab-es="Páginas de clientes">
+    <li><img src="img/room-hcb.webp" width="1300" height="770" loading="lazy" alt="HCB Designs’ website on a monitor on an oak desk with rolled drawings" data-alt-es="La página de HCB Designs en un monitor, sobre un escritorio de roble"><b>HCB Designs</b><span data-es="Diseño y construcción de casas, Houston">Home design and building, Houston</span></li>
+    <li><img src="img/room-mechanic.webp" data-src-es="img/room-mechanic-es.webp" width="1300" height="770" loading="lazy" alt="Complete Mechanic’s website on a monitor in a workshop" data-alt-es="La página de Complete Mechanic en español, en un monitor dentro de un taller"><b>Complete Mechanic</b><span data-es="Taller de camiones y autos. En inglés y español">Truck and auto repair. In English and Spanish</span></li>
+    <li><img src="img/room-placekare.webp" data-src-es="img/room-placekare-es.webp" width="1300" height="770" loading="lazy" alt="PlaceKare’s website on a monitor beside a vase of daisies" data-alt-es="La página de PlaceKare en español, en un monitor junto a un florero"><b>PlaceKare</b><span data-es="Cuidado en casa. En inglés y español">In-home care. In English and Spanish</span></li>
+    <li><img src="img/room-sprout.webp" width="1300" height="770" loading="lazy" alt="Sprout and Bloom’s website on a monitor beside toy blocks" data-alt-es="La página de Sprout and Bloom en un monitor, junto a unos cubos de juguete"><b>Sprout &amp; Bloom ABA</b><span data-es="Terapia para niños">Therapy for children</span></li>
+    <li><img src="img/room-sgc.webp" width="1300" height="770" loading="lazy" alt="The Strategic Growth Collective’s website on a monitor in a study" data-alt-es="La página de The Strategic Growth Collective en un monitor"><b>Strategic Growth Collective</b><span data-es="Consultoría">Consulting</span></li>
+  </ul>
+</section>
+
+<style>
+.how{background:var(--ink);color:#fff}
+.how li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px clamp(24px,5vw,100px);align-items:center;border-top:1px solid #3a424e;padding:clamp(16px,1.700vw,28px) 0}.how li:last-child{border-bottom:1px solid #3a424e}
+.how .cond{font-size:clamp(52px,8.200vw,144px)}.how p{color:#c3cad5}
+.how h2{font-size:clamp(26px,2.200vw,36px);font-stretch:100%;letter-spacing:-.02em;line-height:1.1;margin-bottom:clamp(26px,3vw,48px)}
+@media(max-width:820px){.how li{grid-template-columns:minmax(0,1fr);padding:18px 0 20px}.how .cond{font-size:15.500vw}}
+.cost{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding-block:0;align-items:stretch}
+.cost>img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.cost>div{padding:clamp(70px,8vw,140px) var(--x) clamp(70px,7vw,120px) clamp(24px,5vw,90px);display:grid;gap:clamp(36px,4.500vw,72px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,72px)}
+.two .cond{display:block;font-size:clamp(104px,12vw,210px);margin:12px 0 8px -.02em;color:var(--blue)}.two small{font-size:17px;color:var(--soft)}
+.two ul{margin-top:22px}.two li{padding:12px 0;border-top:1px solid var(--line);line-height:1.35}
+.terms{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px}.terms p{color:var(--soft);font-size:17px;max-width:32em}
+@media(max-width:900px){.cost{grid-template-columns:minmax(0,1fr)}.cost>img{height:auto;aspect-ratio:1.200;object-position:50% 45%}.cost>div{padding:56px var(--x) 70px}}@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr);gap:40px}.terms .btn{width:100%}}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(28px,5vw,100px)}
+.ask details{border-top:1px solid #b7c0cd}.ask details:last-child{border-bottom:1px solid #b7c0cd}
+summary{list-style:none;cursor:pointer;font-weight:600;font-size:21px;letter-spacing:-.015em;line-height:1.3;padding:23px 52px 23px 0;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px;background:linear-gradient(var(--blue),var(--blue)) center/18px 2.500px no-repeat,linear-gradient(var(--blue),var(--blue)) center/2.500px 18px no-repeat;transition:transform .25s}details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 52px 26px 0;color:var(--soft);max-width:42em}
+@media(max-width:900px){.ask .wrap{grid-template-columns:minmax(0,1fr)}details p{padding-right:10px}}
+</style>
+<section class="how dark" id="how"><div class="wrap">
+  <h2 data-es="Esto es todo lo que le pedimos">This is all it takes</h2>
+  <ol>
+    <li><span class="cond" data-es="4 respuestas">4 answers</span><p class="lede" data-es="En un formulario corto, para empezar.">In a short form, to get started.</p></li>
+    <li><span class="cond" data-es="15 minutos">15 minutes</span><p class="lede" data-call="step"></p></li>
+    <li><span class="cond" data-es="$0 por verla">$0 to see it</span><p class="lede" data-es="Si no quiere la vista previa, no debe nada.">If you don’t want your preview, you owe nothing.</p></li>
+    <li><span class="cond" data-es="5 días hábiles">5 business days</span><p class="lede" data-es="Para salir en línea, desde que la aprueba y nos envía lo que necesitamos.">To go live, once you approve it and send us what we need.</p></li>
+  </ol>
+</div></section>
+<section class="cost" id="price">
+  <img src="img/door.webp" width="900" height="1494" loading="lazy" alt="A blue front door with a white frame and two potted boxwoods" data-alt-es="Una puerta azul con marco blanco y dos macetas">
+  <div><h2 data-es="Dos precios. Sin costo de creación">Two prices. No build fee</h2>
+  <div class="two">
+    <div><h3 data-es="Página web">Website</h3><span class="cond">$149</span><small data-es="al mes">a month</small><ul><li data-es="Hecha para su negocio">Made for your business</li><li data-es="Funciona en teléfonos y computadoras">Works on phones and computers</li><li data-es="Preparada para Google y búsquedas con IA">Set up for Google and AI search</li><li data-es="Alojamiento, seguridad y actualizaciones">Hosting, security and updates</li><li data-es="Cambios pequeños de texto y fotos">Small text and photo changes</li></ul></div>
+    <div><h3 data-es="Página web + Google">Website + Google</h3><span class="cond">$249</span><small data-es="al mes">a month</small><ul><li data-es="Todo lo del plan Página web">Everything in Website</li><li data-es="Mejoras cada mes para que lo encuentren en Google (SEO)">Monthly updates that help people find you on Google (SEO)</li><li data-es="Un mensaje de texto a quien llamó y no pudo contestar">A text back when you miss a call</li><li data-es="Solicitudes de reseñas de Google por mensaje">Google review requests by text</li><li data-es="Su perfil de Google configurado y al día">Your Google profile set up and kept current</li></ul></div>
+  </div>
+  <div class="terms"><p data-es="Antes de mandar mensajes, las compañías de teléfono tienen que aprobar su negocio, y eso suele tardar de dos a tres semanas. Su página no tiene que esperar.">Before any texts go out, the phone companies have to approve your business, which usually takes two to three weeks. Your website doesn’t wait for it.</p><p data-es="Mes a mes. Para cancelar, avísenos por correo 30 días antes, sin cargo. Se agrega impuesto de venta donde corresponda.">Month to month. To stop, email us 30 days ahead. There is no cancellation fee. Sales tax is added where it applies.</p><a class="btn blue" href="#start" data-go data-es="Quiero mi vista previa gratis">Get my free preview</a></div></div>
+</section>
+<section class="ask siding" id="faq"><div class="wrap">
+  <h2 data-es="Preguntas comunes">Common questions</h2>
+  <div>
+    <details open><summary data-es="¿Cuál es el truco?">What’s the catch?</summary><p data-es="Hacemos la vista previa porque es la mejor forma de mostrarle nuestro trabajo. Si le gusta, paga $149 o $249 al mes. Si no, no debe nada.">We build the preview because it’s the best way to show you our work. If you like it, you pay $149 or $249 a month. If you don’t, you owe nothing.</p></details>
+    <details><summary data-es="¿Mi página puede estar en inglés y español?">Can my site be in English and Spanish?</summary><p data-es="Sí. Las de Complete Mechanic y PlaceKare, aquí arriba, se leen en los dos. Así le entiende el cliente que habla inglés y el que habla español.">Yes. Complete Mechanic and PlaceKare, above, read in both. So does this page.</p></details>
+    <details><summary data-es="¿Me atienden en español?">Do you speak Spanish?</summary><p data-call="faq"></p></details>
+    <details><summary data-es="¿Puedo mostrar trabajos en curso?">Can I show jobs I’m working on now?</summary><p data-es="Sí. Le ponemos un lugar para trabajos terminados y otro para trabajos en curso. Envíenos fotos nuevas y las ponemos por usted.">Yes. We can give you one place for finished jobs and one for jobs in progress. Send us new photos and we put them up for you.</p></details>
+    <details><summary data-es="¿Qué conservo si me voy?">What do I keep if I leave?</summary><p data-es="Su dominio, su perfil de Google y el logo, las fotos y los textos que nos dio. La página es nuestra. La alojamos mientras tenga un plan, así que sale de línea cuando el plan termina.">Your domain, your Google profile, and the logo, photos and text you gave us. The website is ours. We host it while you’re on a plan, so it goes offline when the plan ends.</p></details>
+    <details><summary data-es="¿Me van a poner en el primer lugar de Google?">Will it get me to number one on Google?</summary><p data-es="Nadie puede prometer eso, y nosotros tampoco. Preparamos su página para que Google y las búsquedas con IA la puedan leer. Con el plan de $249 también la mejoramos cada mes y mantenemos al día su perfil de Google.">Nobody can promise that, and we won’t. We set your site up so Google and AI search can read it, and on the $249 plan we also improve it every month and keep your Google profile current.</p></details>
+  </div>
+</div></section>
+
+<style>
+.last{color:#fff;isolation:isolate;position:relative;overflow:hidden;padding-bottom:0;background:#10151d}
+.last>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 60%;z-index:-2}
+.last::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(10 14 22/.6),rgb(10 14 22/.1) 65%),linear-gradient(transparent 70%,rgb(10 14 22/.86))}
+.last>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:34px clamp(28px,6vw,120px);align-items:start}.last h2+p{margin-top:20px;max-width:23em}
+.slot{background:#fff;color:var(--ink);border-radius:3px;padding:clamp(24px,3vw,46px);min-height:500px}
+#lead,fieldset{display:grid;gap:21px}fieldset{border:0;margin:0;padding:0}
+.step{color:var(--soft);font-size:16px;margin-bottom:6px}#box h3{font-size:clamp(34px,2.700vw,44px);font-stretch:75%;line-height:1;letter-spacing:-.02em}
+.f{display:grid;gap:8px}.f>label,.f>span{font-weight:600;font-size:16px}
+input{font:400 18px/1.2 Mona,Arial,sans-serif;color:var(--ink);background:#f3f5f8;border:1px solid #7b8594;border-radius:3px;height:58px;padding:0 16px;width:100%}input:focus{background:#fff}
+input[aria-invalid=true]{border-color:#b3261e}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{font:500 16px/1.1 Mona,Arial,sans-serif;color:var(--ink);background:var(--wall);border:0;border-radius:3px;min-height:46px;padding:4px 15px;cursor:pointer}.chip[aria-pressed=true]{background:var(--blue);color:#fff}
+.err{color:#b3261e;font-size:16px;font-weight:500}.err:empty{display:none}
+.legal{font-size:14px;line-height:1.45;color:var(--soft)}
+#lead .btn,#done .btn{width:100%}
+.back{background:none;border:0;font:500 16px/1 Mona,Arial,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0;cursor:pointer;justify-self:start}
+.pot{position:absolute;left:-9999px}#done{display:grid;gap:18px}
+dialog{border:0;padding:0;border-radius:4px;width:min(540px,calc(100% - 20px));max-height:calc(100dvh - 20px);background:#fff;color:var(--ink);overflow:auto;box-shadow:0 40px 90px -20px rgb(9 13 20/.7)}
+dialog::backdrop{background:rgb(9 13 20/.66)}dialog #dslot{padding:clamp(26px,5vw,44px)}
+.x{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:3px;border:0;background:var(--wall);cursor:pointer;z-index:2}.x::before,.x::after{content:"";position:absolute;left:14px;top:22px;width:18px;height:2px;background:var(--ink);transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
+@keyframes rise{from{transform:translateY(36px);opacity:0}}dialog[open]{animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+footer{margin-top:clamp(70px,9vw,150px)}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;font-size:15px;padding-block:18px 22px}.foot nav{display:flex;gap:22px}.foot a{min-height:32px;display:inline-flex;align-items:center;text-underline-offset:3px}
+.sticky{position:fixed;z-index:25;inset:auto 0 0;background:#fff;box-shadow:0 -1px 0 var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}.sticky .btn{width:100%;min-height:54px}
+@media(max-width:820px){.sticky.on{transform:none;visibility:visible}.solid .btn{display:none}.solid .lang{margin-right:-4px}}
+@media(max-width:960px){.last>.wrap{grid-template-columns:minmax(0,1fr)}.last::before{background:linear-gradient(rgb(10 14 22/.42),rgb(10 14 22/.42)),linear-gradient(transparent 80%,rgb(10 14 22/.8))}.slot{padding:26px 20px;min-height:0}dialog{margin:auto auto 10px}}
+</style>
+<section class="last dark" id="start">
+  <picture><source media="(max-width:820px)" srcset="img/garden-s.webp"><img src="img/garden.webp" width="2000" height="1129" alt="" loading="lazy"></picture>
+  <div class="wrap"><div><h2 data-es="Pida su vista previa gratis">Get your free preview</h2><p class="lede" data-es="Cuatro respuestas rápidas. Después elige la hora de su llamada. Llamamos de 9 a. m. a 8 p. m., hora de Houston.">Four quick answers. Then pick a time for your call. We call from 9 am to 8 pm, Houston time.</p><p class="lede" data-call="form"></p></div>
+  <div class="slot" id="slot"><div id="box">
+    <form id="lead" novalidate>
+      <p class="pot" aria-hidden="true"><label><span data-es="Deje este campo vacío">Leave this empty</span> <input name="website_url" tabindex="-1" autocomplete="off"></label></p>
+      <fieldset id="s1">
+        <div><p class="step" data-es="Paso 1 de 2">Step 1 of 2</p><h3 tabindex="-1" data-es="Sobre su negocio">About your business</h3></div>
+        <div class="f"><label for="biz" data-es="Nombre del negocio">Business name</label><input id="biz" autocomplete="organization" maxlength="60" aria-describedby="e1"><p class="err" id="e1" role="alert"></p></div>
+        <div class="f" role="group" aria-labelledby="tl"><span id="tl" data-es="¿A qué se dedica?">What do you do?</span><div class="chips" id="trades"></div><p class="err" id="e2" role="alert"></p></div>
+        <button class="btn" type="button" id="next" data-es="Siguiente">Next</button>
+      </fieldset>
+      <fieldset id="s2" hidden>
+        <div><p class="step" data-es="Paso 2 de 2">Step 2 of 2</p><h3 tabindex="-1" id="h2" data-es="¿Cómo le contactamos?">Where do we reach you?</h3></div>
+        <div class="f"><label for="who" data-es="Su nombre">Your name</label><input id="who" autocomplete="name" maxlength="80" aria-describedby="e3"><p class="err" id="e3" role="alert"></p></div>
+        <div class="f"><label for="reach" data-es="Teléfono o correo electrónico">Phone or email</label><input id="reach" autocomplete="tel" maxlength="120" aria-describedby="e4"><p class="err" id="e4" role="alert"></p></div>
+        <button class="btn" id="send"><span data-es="Quiero mi vista previa gratis">Get my free preview</span></button>
+        <p class="err" id="e5" role="alert"></p>
+        <p class="legal" data-es="Al tocar el botón, acepta que Keres AI le llame o le mande mensajes de texto al número que nos dé sobre su vista previa. La frecuencia varía. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para no recibir más o HELP para pedir ayuda. No tiene que aceptar mensajes para comprarnos: mejor denos un correo. También acepta nuestros <a href='https://www.keresai.com/es/legal/terms'>términos</a>. <a href='https://www.keresai.com/es/legal/privacy'>Política de privacidad</a>.">By tapping the button, you agree that Keres AI may call or text the number you give about your preview. How often varies. Message and data rates may apply. Reply STOP to stop or HELP for help. You don’t have to agree to texts to buy from us: give an email instead. You also agree to our <a href="https://www.keresai.com/legal/terms">terms</a>. <a href="https://www.keresai.com/legal/privacy">Privacy policy</a>.</p>
+        <button class="back" type="button" id="back" data-es="Volver">Go back</button>
+      </fieldset>
+    </form>
+    <div id="done" hidden>
+      <h3 tabindex="-1" id="dh">Got it. Thank you.</h3><p id="dp"></p>
+      <a class="btn" id="cal" href="https://calendly.com/ops-keresai/30min" data-es="Elegir la hora de mi llamada">Pick a time for my call</a>
+      <p class="legal" id="demo" hidden data-es="Esta es una copia de prueba, así que no se envió nada.">This is a test copy of the page, so nothing was sent.</p>
+    </div>
+  </div></div></div>
+  <footer><div class="wrap foot"><p data-es="© 2026 Keres LLC, que opera como Keres AI. Houston, Texas. No es parte de Meta ni está avalado por Meta.">© 2026 Keres LLC, operating as Keres AI. Houston, Texas. Not part of or endorsed by Meta.</p><nav aria-label="Legal"><a href="https://www.keresai.com/legal/privacy" data-href-es="https://www.keresai.com/es/legal/privacy" data-es="Privacidad">Privacy</a><a href="https://www.keresai.com/legal/terms" data-href-es="https://www.keresai.com/es/legal/terms" data-es="Términos">Terms</a><a href="https://www.keresai.com/contact" data-href-es="https://www.keresai.com/es/contact" data-es="Contacto">Contact</a></nav></div></footer>
+</section>
+</main>
+<div class="sticky" id="pill"><a class="btn" href="#start" data-go data-es="Quiero mi vista previa gratis">Get my free preview</a></div>
+<dialog id="dlg" aria-label="Get your free preview"><button class="x" id="x" type="button" aria-label="Close / Cerrar"></button><div id="dslot"></div></dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id), all = s => [...document.querySelectorAll(s)], T = (en, es) => ES ? es : en;
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+/* client notes: shown live only once that client has said yes */
+for (const n of PAGE.notes) if (n.ok || !LIVE) {
+  const li = document.createElement("li"); li.className = "note";
+  li.innerHTML = '<p></p><p class="tr" lang="es" hidden></p><div><img width="72" height="50" loading="lazy" alt=""><span><b></b><i style="font-style:normal" data-es="De un correo, diciembre de 2026">From an email, December 2026</i></span></div>';
+  li.querySelector("p").textContent = "“" + n.text + "”"; li.querySelector(".tr").textContent = "Traducción: " + n.es; li.querySelector("img").src = n.pic; li.querySelector("b").textContent = n.who;
+  if (!n.ok) { const s = document.createElement("small"); s.textContent = "Preview only. Ask this client before it goes live."; li.append(s); }
+  $("shots").append(li);
+}
+
+/* ---- the video in the window: a still first, then a silent loop, then sound from the start when tapped ---- */
+const vsl = $("vsl"); let sound = false;
+const ping = (n, d) => { if (LIVE && window.fbq) fbq("trackCustom", n, d); };
+function dress() {
+  const c = clip(); sound = false; $("after").hidden = true; vsl.pause(); vsl.classList.remove("on"); vsl.removeAttribute("src"); $("run").hidden = true; $("pic").setAttribute("d", "M1 1l16 9L1 19z"); vsl.muted = vsl.loop = true;
+  $("still").src = c.still; $("still").alt = T("A finished kitchen", "Una cocina terminada"); $("play").hidden = $("hit").hidden = !c.talk; $("playt").textContent = c.label || "";
+  vsl.setAttribute("aria-label", T("How the free preview works", "Cómo funciona la vista previa gratis"));
+}
+function loop() {
+  if (sound || vsl.src || !FILM || calm || (navigator.connection && navigator.connection.saveData)) return;
+  vsl.src = clip().src; vsl.play().catch(() => {});
+}
+vsl.addEventListener("playing", () => vsl.classList.add("on"));
+if (document.readyState === "complete") setTimeout(loop, 250); else addEventListener("load", () => setTimeout(loop, 250));
+const fromTop = () => { try { vsl.currentTime = 0; } catch {} };
+const face = () => { if (!sound) return; $("pic").setAttribute("d", vsl.paused ? "M1 1l16 9L1 19z" : "M2 1h5v18H2zM11 1h5v18h-5z"); $("playt").textContent = vsl.paused ? T("Play", "Reproducir") : T("Pause", "Pausar"); };
+function watch() {
+  if (sound && $("after").hidden) { vsl.paused ? vsl.play().catch(() => {}) : vsl.pause(); return; }
+  sound = true; if (!vsl.src) vsl.src = clip().src;
+  $("after").hidden = true; $("run").hidden = $("play").hidden = $("hit").hidden = false; vsl.loop = vsl.muted = false;
+  fromTop(); vsl.play().catch(() => {}); face(); ping("VideoPlay", { link: Q.get("v") || "main", lang: ES ? "es" : "en" });
+}
+$("play").addEventListener("click", watch); $("hit").addEventListener("click", watch); $("replay").addEventListener("click", () => { watch(); $("play").focus({ preventScroll: true }); });
+all("[data-go]").forEach(b => b.addEventListener("click", () => { if (sound) vsl.pause(); }));
+vsl.addEventListener("play", face); vsl.addEventListener("pause", face);
+vsl.addEventListener("timeupdate", () => { if (sound) $("run").firstChild.style.transform = `scaleX(${vsl.currentTime / (vsl.duration || 1)})`; });
+vsl.addEventListener("ended", () => { if (!sound) return; $("play").hidden = $("hit").hidden = $("run").hidden = true; $("after").hidden = false; ping("VideoDone", { link: Q.get("v") || "main", lang: ES ? "es" : "en" }); });
+new IntersectionObserver(([x]) => { if (!vsl.src) return; x.isIntersecting ? (sound || vsl.play().catch(() => {})) : vsl.pause(); }, { threshold: .15 }).observe($("win"));
+
+/* ---- pick a trade, see a sample site with your name on it ----
+   Each sample: [thumbnail and class, trade EN/ES, headline EN/ES, three services EN/ES, trade written on the form].
+   Colors, type and layout for each one are in the CSS above, under .s-name. */
+const SITES = [
+  ["remodeling", ["Remodeling", "Remodelación"], ["Kitchens, baths and additions", "Cocinas, baños y ampliaciones"], null, "Remodeling"],
+  ["roofing", ["Roofing", "Techos"], ["Roof leaking? We’ll find it.", "¿Gotea el techo? Lo arreglamos."], [["Repairs", "New roofs", "Storm damage"], ["Reparaciones", "Techos nuevos", "Daños por tormenta"]], "Roofing or siding"],
+  ["ac", ["AC and heating", "Aire y calefacción"], ["No AC? Call us first.", "¿Sin aire? Llámenos primero."], [["AC repair", "New units", "Tune-ups"], ["Reparación", "Equipos nuevos", "Mantenimiento"]]],
+  ["plumbing", ["Plumbing", "Plomería"], ["Got a leak? Let’s stop it.", "¿Tiene una fuga? La paramos."], [["Leaks", "Water heaters", "Drains"], ["Fugas", "Calentadores", "Drenajes"]]],
+  ["electrical", ["Electrical", "Electricidad"], ["Lights out? We fix that.", "¿Falla la luz? La arreglamos."], [["Panels", "Wiring", "Lighting"], ["Paneles", "Cableado", "Iluminación"]]],
+  ["landscaping", ["Landscaping", "Jardinería"], ["Yard out of hand?\nNot for long.", "¿Creció el zacate? Lo cortamos."], [["Mowing", "Trees", "Cleanups"], ["Corte de zacate", "Árboles", "Limpieza"]]],
+  ["property", ["Property management", "Administración de propiedades"], ["You own it.\nWe look after it.", "La casa es suya.\nNosotros la cuidamos."], [["Leasing", "Repairs", "Rent collection"], ["Renta", "Reparaciones", "Cobro de renta"]], "Property management"],
+  ["estate", ["Real estate", "Bienes raíces"], ["Come see it this weekend.", "Venga a verla este fin de semana."], [["Buy", "Sell", "Rent"], ["Comprar", "Vender", "Rentar"]], "Real estate"],
+  ["auto", ["Auto and truck repair", "Autos y camiones"], ["Car or truck down? Call now.", "¿Se le paró el carro o el camión?"], [["Brakes", "Engines", "Diesel"], ["Frenos", "Motores", "Diésel"]], "Auto or truck repair"]
+];
+let site = Q.get("v") === "pm" ? "property" : "remodeling";
+const film = $("film"), useFilm = FILM && !calm && !(navigator.connection && navigator.connection.saveData), stage = $("stage");
+let held = false, near = false;
+const icon = () => { $("hold").innerHTML = held ? '<svg viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z"/></svg>' : '<svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>'; $("hold").setAttribute("aria-label", held ? T("Play the film", "Reproducir el video") : T("Pause the film", "Pausar el video")); };
+function roll() { /* the film only loads and plays while the remodeling sample is on screen */
+  const on = near && site === "remodeling" && useFilm; $("hold").hidden = !(on && film.classList.contains("on"));
+  if (!on || held) { if (film.src) film.pause(); return; }
+  if (!film.src) { film.src = innerWidth <= 820 ? "film/walk-m.mp4" : "film/walk.mp4"; film.playbackRate = film.defaultPlaybackRate = .85; }
+  film.play().catch(() => {});
+}
+film.addEventListener("playing", () => { film.classList.add("on"); $("hold").hidden = site !== "remodeling"; icon(); });
+new IntersectionObserver(([x]) => { near = x.isIntersecting; roll(); }, { rootMargin: "30% 0px" }).observe(stage);
+$("hold").addEventListener("click", () => { held = !held; roll(); icon(); });
+
+const named = () => $("nm").value.trim().replace(/\s+/g, " ") || T("Your company", "Su empresa");
+const row = () => SITES.find(s => s[0] === site), el = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; if (txt) e.textContent = txt; return e; };
+let flip = false; /* true shows the sample in the other language */
+const S = (en, es) => ES !== flip ? es : en, tongue = () => { $("flip").textContent = ES !== flip ? T("See it in English", "Ver en inglés") : T("See it in Spanish", "Ver en español"); };
+$("flip").addEventListener("click", () => { flip = !flip; draw(true); tongue(); $("say").textContent = ES !== flip ? T("The sample is now in Spanish.", "La muestra ahora está en español.") : T("The sample is now in English.", "La muestra ahora está en inglés."); });
+function draw(wipe) {
+  const [id, trade, head, does] = row(), i = +(ES !== flip), sm = el("div", "sm s-" + id + (wipe && !calm ? " in" : "")); sm.setAttribute("role", "img");
+  const nav = el("div", "n"), co = el("span", "co"); if (id !== "remodeling") nav.append(co);
+  S(["Services", "About", "Contact"], ["Servicios", "Nosotros", "Contacto"]).forEach(x => nav.append(el("span", "lk", x))); sm.append(nav);
+  if (id === "remodeling") { const t = el("div", "t"); t.append(el("strong", "big"), el("p", "", head[i])); sm.append(t); }
+  else {
+    if (!["ac", "property"].includes(id)) sm.prepend(el("div", "ph")); if (id === "roofing") sm.prepend(el("div", "ph2"));
+    if (id === "ac") { const d = el("div", "dial"); d.innerHTML = '<svg viewBox="0 0 200 200">' + Array.from({ length: 49 }, (_, k) => `<path d="M100 8v${k % 4 ? 11 : 17}" stroke="${k < 24 ? "#2b86d9" : k < 33 ? "#c9c3cc" : "#ee6a35"}" stroke-width="3.400" stroke-linecap="round" transform="rotate(${-135 + k * 5.625} 100 100)"/>`).join("") + '<path class="nd" d="M100 33l8 17H92z" fill="#d21f26"/></svg><span class="deg f"></span>'; sm.append(d); }
+    if (id === "property") { const d = el("div", "doors"); [["red", S("I own a rental", "Tengo una casa en renta")], ["green", S("I rent from you", "Soy inquilino")]].forEach(([c, t]) => { const s = el("span", ""); s.style.backgroundImage = `url(img/s-door-${c}.webp)`; s.append(el("b", "", t)); d.append(s); }); sm.append(d); }
+    const w = el("div", "w"), d = el("ul", "d"); does[i].forEach(x => d.append(el("li", "", x))); w.append(el("p", "h f", head[i]), el("span", "c", S("Call now", "Llame ahora")), d); sm.append(w);
+  }
+  const old = [...stage.querySelectorAll(".sm")]; stage.append(sm); const done = () => old.forEach(o => o.remove());
+  if (wipe && !calm) { sm.addEventListener("animationend", e => { if (e.target === sm) done(); }); setTimeout(done, 1200); } else done();
+  if (id === "ac") cool(sm, wipe && !calm); fit(); roll();
+}
+function cool(sm, run) {
+  const set = v => { sm.querySelector(".deg").textContent = Math.round(v) + "°"; sm.querySelector(".nd").setAttribute("transform", `rotate(${-135 + (v - 50) * 5.625} 100 100)`); };
+  if (!run) return set(72); const t0 = performance.now() + 700; set(94);
+  const go = t => { const k = Math.min(1, Math.max(0, (t - t0) / 1800)); set(94 - 22 * (1 - (1 - k) ** 3)); if (k < 1 && sm.isConnected) requestAnimationFrame(go); }; requestAnimationFrame(go);
+}
+function fit() { /* puts the name in, and sizes it when it is the title */
+  const sm = [...stage.querySelectorAll(".sm")].pop(); if (!sm) return; const n = named(), co = sm.querySelector(".co"), big = sm.querySelector(".big"); if (co) co.textContent = n;
+  sm.setAttribute("aria-label", T(`Sample ${row()[1][0].toLowerCase()} website for ${n}`, `Página de muestra para ${n}: ${row()[1][1].toLowerCase()}`));
+  if (!big) return; const W = stage.offsetWidth, room = W * .88, size = t => { big.textContent = t; big.style.fontSize = "100px"; return room / (big.offsetWidth || 1) * 100; }, cap = Math.min(stage.offsetHeight * .42, W * .2);
+  let s = size(n); if (s < cap * .72 && n.includes(" ")) { const m = n.length / 2, at = [...n].reduce((b, c, i) => c === " " && Math.abs(i - m) < Math.abs(b - m) ? i : b, -99), s2 = size(n.slice(0, at) + "\n" + n.slice(at + 1)); if (s2 > s) s = s2; else s = size(n); }
+  big.style.fontSize = Math.min(cap, s) + "px";
+}
+const picks = () => { $("picks").innerHTML = SITES.map(s => `<button type="button" class="pick" data-s="${s[0]}" aria-pressed="${s[0] === site}"><img src="img/t-${s[0]}.webp" width="300" height="225" loading="lazy" alt="">${s[1][+ES]}</button>`).join(""); $("picks").setAttribute("aria-label", T("Your trade", "Su oficio")); };
+const known = () => { /* a trade picked here also shows up as a choice in the form */
+  const s = SITES.find(x => (x[4] || x[1][0]) === st.trade); if (s && !TRADES.some(t => t[0] === st.trade)) TRADES.splice(-1, 0, [st.trade, s[1][1]]);
+};
+$("picks").addEventListener("click", e => {
+  const b = e.target.closest(".pick"); if (!b || b.dataset.s === site) return; site = b.dataset.s; all(".pick").forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(true);
+  const name = row()[1]; st.trade = row()[4] || name[0]; known(); chips(); save(); $("say").textContent = T(`Now showing the ${name[0].toLowerCase()} sample.`, `Ahora ve la muestra de ${name[1].toLowerCase()}.`); ping("SamplePick", { trade: name[0] });
+  const r = stage.getBoundingClientRect(); if (r.top > innerHeight * .72) stage.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+});
+$("nm").addEventListener("input", () => { fit(); $("biz").value = $("nm").value; bad("biz", "e1", ""); save(); });
+$("nm").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("nm").blur(); stage.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); } });
+let lastW = innerWidth; addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; fit(); } });
+document.fonts && document.fonts.ready.then(() => fit());
+
+$("slide").addEventListener("input", () => $("ba").style.setProperty("--p", $("slide").value + "%"));
+const step = d => $("reel").scrollBy({ left: d * ($("reel").children[1].offsetLeft - $("reel").children[0].offsetLeft), behavior: "smooth" });
+$("prev").addEventListener("click", () => step(-1)); $("nxt").addEventListener("click", () => step(1));
+
+/* form */
+const TRADES = [["Remodeling", "Remodelación"], ["Home building", "Construcción"], ["Roofing or siding", "Techos o fachadas"], ["Real estate", "Bienes raíces"], ["Property management", "Administración de propiedades"], ["Something else", "Otro"]]; /* the lead email always gets the English word */
+const st = { trade: AD.trade || "", step: 1, t0: Date.now() };
+try { const o = JSON.parse(sessionStorage.keres2 || "{}"); $("biz").value = o.biz || ""; st.trade = o.trade || st.trade; $("nm").value = (o.biz || "").slice(0, 40); } catch {}
+const save = () => { try { sessionStorage.keres2 = JSON.stringify({ biz: $("biz").value, trade: st.trade }); } catch {} };
+const mark = () => all(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.t === st.trade)));
+const chips = () => { $("trades").innerHTML = TRADES.map(t => `<button type="button" class="chip" data-t="${t[0]}">${T(t[0], t[1])}</button>`).join(""); mark(); };
+$("trades").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; st.trade = c.dataset.t; $("e2").textContent = ""; mark(); save(); });
+const bad = (input, err, msg) => { $(err).textContent = msg; $(input).setAttribute("aria-invalid", String(!!msg)); return !!msg; };
+$("biz").addEventListener("input", () => { bad("biz", "e1", ""); save(); });
+$("who").addEventListener("input", () => bad("who", "e3", ""));
+$("reach").addEventListener("input", () => bad("reach", "e4", ""));
+
+const track = LIVE && PAGE.pixel && !navigator.globalPrivacyControl; /* Pixel: live site only */
+if (track) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", PAGE.pixel); fbq("track", "PageView");
+}
+let started = false;
+const start = () => { if (!started && track) fbq("trackCustom", "FormStart"); started = true; };
+
+/* every button opens the same form in a panel; closing puts it back at the end of the page */
+function openForm() { if (!$("dlg").showModal) return location.hash = "start"; start(); $("dslot").append($("box")); $("dlg").showModal(); $("pill").classList.remove("on"); if (st.step === 1 && !$("biz").value) $("biz").focus(); }
+all("[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); openForm(); }));
+$("x").addEventListener("click", () => $("dlg").close());
+$("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
+$("dlg").addEventListener("close", () => { $("slot").append($("box")); pill(); });
+
+function go(n) { st.step = n; $("s1").hidden = n !== 1; $("s2").hidden = n !== 2; (n === 1 ? $("s1") : $("s2")).querySelector("h3").focus({ preventScroll: true }); if ($("dlg").open) $("dlg").scrollTop = 0; else $("slot").scrollIntoView({ block: "nearest" }); }
+$("next").addEventListener("click", () => {
+  start();
+  const a = bad("biz", "e1", $("biz").value.trim() ? "" : T("Add your business name.", "Escriba el nombre de su negocio.")), b = !st.trade;
+  $("e2").textContent = b ? T("Pick the closest one.", "Elija la opción más cercana.") : "";
+  if (a) $("biz").focus(); else if (!b) go(2);
+});
+$("biz").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("next").click(); } });
+$("back").addEventListener("click", () => go(1));
+
+const cookie = n => (document.cookie.match("(?:^|; )" + n + "=([^;]*)") || [])[1] || "";
+$("lead").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (st.step === 1) return $("next").click();
+  const who = $("who").value.trim(), reach = $("reach").value.trim(), digits = reach.replace(/\D/g, ""), biz = $("biz").value.trim();
+  const mail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reach), phone = !mail && digits.length >= 10 && digits.length <= 15;
+  const x = bad("who", "e3", who ? "" : T("Add your name.", "Escriba su nombre.")), y = bad("reach", "e4", mail || phone ? "" : T("Add a 10-digit phone number or an email address.", "Escriba un teléfono de 10 dígitos o un correo electrónico."));
+  if (x || y) return $(x ? "who" : "reach").focus();
+  const id = "lead-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2)), click = Q.get("fbclid") || "";
+  const body = { event_id: id, business: biz, trade: st.trade, name: who, contact: reach, website_url: e.target.website_url.value, seconds: Math.round((Date.now() - st.t0) / 1000),
+    ad: (Q.get("v") || "main") + (FILM ? "" : ", no film"), lang: T("English", "Spanish"), page: location.origin + location.pathname, fbclid: click, fbp: track ? cookie("_fbp") : "", fbc: track ? cookie("_fbc") || (click && `fb.1.${st.t0}.${click}`) : "", track: !!track };
+  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"]) body[k] = Q.get(k) || "";
+  const label = $("send").firstChild; $("send").disabled = true; label.textContent = T("Sending", "Enviando"); $("e5").textContent = "";
+  try {
+    if (LIVE) {
+      const r = await fetch(PAGE.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (!r.ok) throw 0;
+      if (track) fbq("track", "Lead", { content_name: "Free website preview" }, { eventID: id });
+    }
+    const u = new URL(PAGE.calendar); u.searchParams.set("name", who); if (mail) u.searchParams.set("email", reach);
+    u.searchParams.set("notes", "Free website preview for " + biz); $("cal").href = u;
+    $("dh").textContent = T(`One last step, ${who.split(/\s+/)[0]}.`, `Un último paso, ${who.split(/\s+/)[0]}.`);
+    $("dp").textContent = T("Pick a time for your 15-minute call. We get your request when you book it.", "Elija la hora de su llamada de 15 minutos. Su solicitud nos llega cuando la reserva." + CALLS.done[+PAGE.callsInSpanish][1]);
+    $("demo").hidden = true; $("lead").hidden = true; $("done").hidden = false; $("dh").focus({ preventScroll: true });
+  } catch { $("e5").textContent = T("That didn’t send. Tap the button again, or use the Contact link at the bottom of the page.", "No se envió. Toque el botón otra vez o use el enlace Contacto al final de la página."); }
+  $("send").disabled = false; label.textContent = T("Get my free preview", "Quiero mi vista previa gratis");
+});
+
+/* language */
+const CARDS = [...$("reel").children];
+/* What we say about calls. [calls in English only, calls in both], each [English page, Spanish page]. PAGE.callsInSpanish picks. */
+const CALLS = {
+  step: [["One phone call about your work.", "Una llamada sobre su trabajo. Es en inglés; puede acompañarlo alguien que traduzca."], ["One phone call about your work, in English or Spanish.", "Una llamada sobre su trabajo, en español o en inglés."]],
+  faq: [["In writing, yes. Your preview and your site can be in Spanish too. Our calls are in English, and you can have someone with you to translate.", "Por escrito, sí. Su vista previa y su página también pueden estar en español. Las llamadas con nuestro equipo son en inglés, y puede acompañarlo alguien que traduzca."], ["Yes, on the phone and in writing. Your preview and your site can be in Spanish too.", "Sí, por teléfono y por escrito. Su vista previa y su página también pueden estar en español."]],
+  form: [["", "La llamada es en inglés; puede acompañarlo alguien que traduzca."], ["", "Le llamamos en español."]],
+  done: [["", " La llamada es en inglés; puede acompañarlo alguien que traduzca."], ["", " Le llamamos en español."]]
+};
+function speak() {
+  document.documentElement.lang = ES ? "es" : "en";
+  document.title = T("Free website preview for remodelers | Keres AI", "Vista previa gratis para remodeladores | Keres AI");
+  all("[data-es]").forEach(x => { if (x.dataset.en === undefined) x.dataset.en = x.innerHTML; x.innerHTML = ES ? x.dataset.es : x.dataset.en; });
+  all("[data-call]").forEach(x => x.textContent = CALLS[x.dataset.call][+PAGE.callsInSpanish][+ES]);
+  for (const [k, at] of [["altEs", "alt"], ["labEs", "aria-label"], ["hrefEs", "href"], ["srcEs", "src"]]) all(`[data-${k.replace("Es", "-es")}]`).forEach(x => { if (x.dataset[k + "0"] === undefined) x.dataset[k + "0"] = x.getAttribute(at); x.setAttribute(at, ES ? x.dataset[k] : x.dataset[k + "0"]); });
+  (ES ? [1, 2, 0, 3, 4] : [0, 1, 2, 3, 4]).forEach(i => $("reel").append(CARDS[i])); $("reel").scrollLeft = 0; /* the client sites that read in Spanish go first on the Spanish page */
+  all(".tr").forEach(x => x.hidden = !ES);
+  all("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.lang === "es") === ES)));
+  $("h1").textContent = AD.h[+ES]; $("sub").textContent = $("subm").textContent = AD.p[+ES]; dress(); if (document.readyState === "complete") loop();
+  $("nm").placeholder = T("Your company", "Su empresa");
+  $("slide").setAttribute("aria-label", T("Before and after", "Antes y después")); $("dlg").setAttribute("aria-label", T("Get your free preview", "Pida su vista previa gratis"));
+  known(); chips(); icon(); picks(); tongue(); draw(false);
+}
+all("[data-lang]").forEach(b => b.addEventListener("click", () => { ES = b.dataset.lang === "es"; try { sessionStorage.lang = b.dataset.lang; } catch {} speak(); }));
+speak();
+
+const tint = () => $("bar").classList.toggle("tint", scrollY > 24); addEventListener("scroll", tint, { passive: true }); tint();
+let past = false, end = false;
+const pill = () => { $("bar").classList.toggle("solid", past); $("pill").classList.toggle("on", past && !end && !$("dlg").open); };
+new IntersectionObserver(([x]) => { past = !x.isIntersecting; pill(); }, { rootMargin: "-90px 0px 0px 0px" }).observe($("top"));
+new IntersectionObserver(([x]) => { end = x.isIntersecting || x.boundingClientRect.top < 0; pill(); }, { rootMargin: "0px 0px -25% 0px" }).observe($("start"));
+}
+</script>
+</body>
+</html>
